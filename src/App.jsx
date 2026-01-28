@@ -17,6 +17,8 @@ import ManageUnits from './pages/ManageUnits';
 import Profile from './pages/Profile';
 import GitHubCallback from './pages/GitHubCallback';
 import OAuth2Callback from './pages/OAuth2Callback';
+import PreRegister from './pages/PreRegister';
+import PreRegisters from './pages/PreRegisters';
 import './assets/styles/global.scss';
 import Footer from "./components/Footer";
 
@@ -95,6 +97,36 @@ function App() {
                                         <PrivateRoute>
                                             <Navbar/>
                                             <CreateGroup/>
+                                        </PrivateRoute>
+                                    }
+                                />
+
+                                <Route
+                                    path="/groups/prerequest"
+                                    element={
+                                        <PrivateRoute>
+                                            <Navbar/>
+                                            <PreRegister/>
+                                        </PrivateRoute>
+                                    }
+                                />
+
+                                <Route
+                                    path="/groups/prerequest/:id"
+                                    element={
+                                        <PrivateRoute>
+                                            <Navbar/>
+                                            <PreRegister/>
+                                        </PrivateRoute>
+                                    }
+                                />
+
+                                <Route
+                                    path="/preregisters"
+                                    element={
+                                        <PrivateRoute>
+                                            <Navbar/>
+                                            <PreRegisters/>
                                         </PrivateRoute>
                                     }
                                 />
