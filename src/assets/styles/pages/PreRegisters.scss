@@ -1,0 +1,15 @@
+@use '../variables.scss' as *;
+
+.pre-registers-page {
+  min-height: 100vh;
+  padding: $spacing-xl 0;
+  background: $light-gray;
+
+  .page-header {
+    padding: $spacing-md 0;
+  }
+
+  .form-paper {
+    padding: $spacing-xl;
+  }
+}

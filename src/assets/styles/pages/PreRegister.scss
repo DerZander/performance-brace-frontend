@@ -1,0 +1,44 @@
+@use '../variables.scss' as *;
+
+.pre-register-page {
+  min-height: 100vh;
+  padding: $spacing-xl 0;
+  background: $light-gray;
+
+  .back-button {
+    margin-bottom: $spacing-lg;
+    color: $fire-red;
+    font-weight: 600;
+
+    &:hover {
+      background-color: rgba(193, 39, 45, 0.05);
+    }
+  }
+}
+
+.alert-box {
+  margin-bottom: $spacing-lg;
+  border-radius: $border-radius-md;
+}
+
+.form-paper {
+  padding: $spacing-xl;
+  margin-bottom: $spacing-lg;
+  border-radius: $border-radius-lg;
+  box-shadow: $shadow-md;
+
+  .section-title {
+    color: $fire-red;
+    font-weight: 700;
+    margin-bottom: $spacing-lg;
+    padding-bottom: $spacing-md;
+    border-bottom: 3px solid $fire-yellow;
+  }
+
+  .form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: $spacing-md;
+    margin-top: $spacing-lg;
+  }
+}

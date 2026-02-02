@@ -4,6 +4,7 @@ import {Avatar, Box, Button, Card, CardActions, CardContent, Chip, Collapse, Con
 import {Add, Cake, Delete, Edit, Event, ExpandMore, Group as GroupIcon, KeyboardArrowDown, KeyboardArrowUp, LocationCity, Person,} from '@mui/icons-material';
 import {useAuth} from '../../context/AuthContext';
 import groupService from '../../services/groupService';
+import preRegisterService from '../../services/preRegisterService';
 import '../../assets/styles/pages/Dashboard.scss';
 
 const GroupRow = ({group, onEdit, onDelete}) => {
@@ -308,9 +309,12 @@ const Dashboard = () => {
     const isMobile = useMediaQuery(theme.breakpoints.down('md'));
     const [groups, setGroups] = useState([]);
     const [loading, setLoading] = useState(true);
+    const [preRegisters, setPreRegisters] = useState([]);
+    const [preLoading, setPreLoading] = useState(true);
 
     useEffect(() => {
         loadGroups();
+        loadMyPreRegisters();
     }, []);
 
     const loadGroups = async () => {
@@ -325,6 +329,18 @@ const Dashboard = () => {
         }
     };
 
+    const loadMyPreRegisters = async () => {
+        try {
+            setPreLoading(true);
+            const data = await preRegisterService.getMy();
+            setPreRegisters(data);
+        } catch (error) {
+            console.error('Fehler beim Laden der Voranmeldungen:', error);
+        } finally {
+            setPreLoading(false);
+        }
+    };
+
     const handleEdit = (group) => {
         navigate(`/groups/edit/${group.id}`);
     };
@@ -334,7 +350,7 @@ const Dashboard = () => {
             try {
                 await groupService.deleteGroup(groupId);
                 loadGroups();
-            } catch (error) {
+            } catch {
                 // Fehler wird durch UI behandelt
             }
         }
@@ -353,17 +369,31 @@ const Dashboard = () => {
                 </Box>
 
                 <Box className="dashboard-actions" sx={{px: {xs: 2, sm: 0}, mb: 3}}>
-                    <Button
-                        variant="contained"
-                        color="primary"
-                        size={isMobile ? "medium" : "large"}
-                        fullWidth={isMobile}
-                        startIcon={<Add/>}
-                        onClick={() => navigate('/groups/create')}
-                        className="action-button"
-                    >
-                        Neue Gruppe erstellen
-                    </Button>
+                    <Box sx={{display: 'flex', gap: 2, flexDirection: {xs: 'column', sm: 'row'}, justifyContent: 'flex-end'}}>
+                        <Button
+                            variant="outlined"
+                            color="primary"
+                            size={isMobile ? "medium" : "large"}
+                            fullWidth={isMobile}
+                            startIcon={<Add/>}
+                            onClick={() => navigate('/groups/prerequest')}
+                            className="action-button"
+                        >
+                            Neue Voranmeldung
+                        </Button>
+
+                        <Button
+                            variant="contained"
+                            color="primary"
+                            size={isMobile ? "medium" : "large"}
+                            fullWidth={isMobile}
+                            startIcon={<Add/>}
+                            onClick={() => navigate('/groups/create')}
+                            className="action-button"
+                        >
+                            Neue Gruppe erstellen
+                        </Button>
+                    </Box>
                 </Box>
 
                 <Paper className="groups-paper" sx={{mx: {xs: 0, sm: 0}}}>
@@ -437,6 +467,56 @@ const Dashboard = () => {
                                 onClick={() => navigate('/groups/create')}
                             >
                                 Erste Gruppe erstellen
+                            </Button>
+                        </Box>
+                    )}
+                </Paper>
+
+                {/* Voranmeldungen (eigene) */}
+                <Paper className="groups-paper" sx={{mx: {xs: 0, sm: 0}, mt: 3}}>
+                    <Box className="groups-header" sx={{px: {xs: 2, sm: 3}, py: 2}}>
+                        <Typography variant="h5" className="groups-title" sx={{fontSize: {xs: '1.25rem', sm: '1.5rem'}}}>
+                            Meine Voranmeldungen
+                        </Typography>
+                        <Chip
+                            label={`${preRegisters.length}`}
+                            color="primary"
+                            variant="outlined"
+                            size={isMobile ? "small" : "medium"}
+                        />
+                    </Box>
+
+                    {preLoading ? (
+                        <Box className="loading-container" sx={{p: 3, textAlign: 'center'}}>
+                            <Typography>Lade Voranmeldungen...</Typography>
+                        </Box>
+                    ) : preRegisters.length > 0 ? (
+                        <Grid container spacing={2} sx={{p: 2}}>
+                            {preRegisters.map((pr) => (
+                                <Grid item xs={12} md={6} key={pr.id}>
+                                    <Card>
+                                        <CardContent>
+                                            <Typography variant="h6">{pr.firstName} {pr.lastName}</Typography>
+                                            <Typography variant="body2">Email: {pr.email}</Typography>
+                                            <Typography variant="body2">Mobil: {pr.mobileNumber}</Typography>
+                                            <Typography variant="body2">Stadt: {pr.city}</Typography>
+                                            <Typography variant="body2">Teilnehmer: {pr.amountOfPeople}</Typography>
+                                        </CardContent>
+                                        <CardActions sx={{display: 'flex', justifyContent: 'flex-end'}}>
+                                            <Button size="small" onClick={() => navigate(`/groups/prerequest/${pr.id}`)}>Bearbeiten</Button>
+                                            <Button size="small" onClick={() => navigate(`/preregisters/${pr.id}`)}>Details</Button>
+                                        </CardActions>
+                                    </Card>
+                                </Grid>
+                            ))}
+                        </Grid>
+                    ) : (
+                        <Box className="empty-state" sx={{p: {xs: 3, sm: 4}}}>
+                            <Typography variant="h6" gutterBottom>
+                                Noch keine Voranmeldungen vorhanden
+                            </Typography>
+                            <Button variant="contained" onClick={() => navigate('/groups/prerequest')}>
+                                Neue Voranmeldung erstellen
                             </Button>
                         </Box>
                     )}
