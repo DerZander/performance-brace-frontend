@@ -9,6 +9,12 @@
     flex-wrap: wrap;
     gap: 0.5rem;
 
+    // ensure consistent padding and alignment with global .page-header
+    padding: 16px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+    background: linear-gradient(135deg, #c1272d, #9a1f23);
+
     h1 {
       display: flex;
       align-items: center;
@@ -17,8 +23,29 @@
       margin: 0;
     }
 
+    .page-title {
+      display: flex;
+      align-items: center;
+      color: #fff !important;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    // svg icons inside the title should be white as well
+    .page-title .MuiSvgIcon-root,
+    .page-header .page-title svg {
+      color: #fff;
+    }
+
     .MuiTypography-subtitle1 {
       color: white !important;
+    }
+
+    // ensure the header button matches the top button styling
+    > button {
+      min-width: 200px;
+      align-self: center;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.12);
     }
   }
 
@@ -130,4 +157,3 @@
     }
   }
 }
-

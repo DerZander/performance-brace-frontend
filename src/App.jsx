@@ -19,6 +19,8 @@ import GitHubCallback from './pages/GitHubCallback';
 import OAuth2Callback from './pages/OAuth2Callback';
 import PreRegister from './pages/PreRegister';
 import PreRegisters from './pages/PreRegisters';
+import AdminNews from './pages/Admin/AdminNews';
+import AdminSiteSettings from './pages/Admin/AdminSiteSettings';
 import './assets/styles/global.scss';
 import Footer from "./components/Footer";
 
@@ -77,6 +79,36 @@ function App() {
                                         <PrivateRoute>
                                             <Navbar/>
                                             <ManageUnits/>
+                                        </PrivateRoute>
+                                    }
+                                />
+
+                                <Route
+                                    path="/admin/all-groups"
+                                    element={
+                                        <PrivateRoute>
+                                            <Navbar/>
+                                            <AllGroups/>
+                                        </PrivateRoute>
+                                    }
+                                />
+
+                                <Route
+                                    path="/admin/news"
+                                    element={
+                                        <PrivateRoute>
+                                            <Navbar/>
+                                            <AdminNews/>
+                                        </PrivateRoute>
+                                    }
+                                />
+
+                                <Route
+                                    path="/admin/settings"
+                                    element={
+                                        <PrivateRoute>
+                                            <Navbar/>
+                                            <AdminSiteSettings/>
                                         </PrivateRoute>
                                     }
                                 />

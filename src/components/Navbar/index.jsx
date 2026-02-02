@@ -1,7 +1,7 @@
 import React from 'react';
 import {useNavigate} from 'react-router-dom';
 import {AppBar, Avatar, Box, Button, Divider, Drawer, IconButton, List, ListItem, ListItemIcon, ListItemText, Menu, MenuItem, Toolbar, Typography, useMediaQuery, useTheme,} from '@mui/material';
-import {AccountCircle, Business, Dashboard as DashboardIcon, Groups as GroupsIcon, LocalFireDepartment, Logout, Menu as MenuIcon, PeopleAlt,} from '@mui/icons-material';
+import {AccountCircle, Add as AddIcon, Business, Dashboard as DashboardIcon, ExpandMore, Groups as GroupsIcon, LocalFireDepartment, Logout, Menu as MenuIcon, PeopleAlt,} from '@mui/icons-material';
 import {useAuth} from '../../context/AuthContext';
 import '../../assets/styles/components/Navbar.scss';
 
@@ -12,6 +12,7 @@ const Navbar = () => {
     const isMobile = useMediaQuery(theme.breakpoints.down('md'));
     const [anchorEl, setAnchorEl] = React.useState(null);
     const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false);
+    const [adminAnchorEl, setAdminAnchorEl] = React.useState(null);
 
     const handleMenu = (event) => {
         setAnchorEl(event.currentTarget);
@@ -19,6 +20,13 @@ const Navbar = () => {
 
     const handleClose = () => {
         setAnchorEl(null);
+    };
+
+    const handleAdminOpen = (event) => {
+        setAdminAnchorEl(event.currentTarget);
+    };
+    const handleAdminClose = () => {
+        setAdminAnchorEl(null);
     };
 
     const handleMobileMenuToggle = () => {
@@ -42,12 +50,15 @@ const Navbar = () => {
     };
 
     const menuItems = [
-        {text: 'Meine Gruppen', icon: <DashboardIcon/>, path: '/dashboard', show: true},
+        {text: 'Dashboard', icon: <DashboardIcon/>, path: '/dashboard', show: true},
         {text: 'Voranmeldung', icon: <GroupsIcon/>, path: '/groups/prerequest', show: true},
         {text: 'Voranmeldungen', icon: <GroupsIcon/>, path: '/preregisters', show: canManageAll()},
-        {text: 'Alle Gruppen', icon: <GroupsIcon/>, path: '/all-groups', show: canManageAll()},
+        // Admin links are shown in a dropdown on desktop; keep them in the drawer for mobile
+        {text: 'Alle Anmeldungen', icon: <GroupsIcon/>, path: '/admin/all-groups', show: canManageAll()},
         {text: 'Benutzer', icon: <PeopleAlt/>, path: '/admin/users', show: isAdmin()},
         {text: 'Einheiten', icon: <Business/>, path: '/admin/units', show: isAdmin()},
+        {text: 'News', icon: <AddIcon/>, path: '/admin/news', show: isAdmin()},
+        {text: 'Settings', icon: <AccountCircle/>, path: '/admin/settings', show: isAdmin()},
     ];
 
     return (
@@ -144,57 +155,65 @@ const Navbar = () => {
                             onClick={() => navigate('/dashboard')}
                             className="nav-button"
                         >
-                            Meine Gruppen
+                            Dashboard
                         </Button>
 
-                        <Button
-                            color="inherit"
-                            startIcon={<GroupsIcon/>}
-                            onClick={() => navigate('/groups/prerequest')}
-                            className="nav-button"
-                        >
-                            Voranmeldung
-                        </Button>
+                        {/*<Button*/}
+                        {/*    color="inherit"*/}
+                        {/*    startIcon={<GroupsIcon/>}*/}
+                        {/*    onClick={() => navigate('/groups/prerequest')}*/}
+                        {/*    className="nav-button"*/}
+                        {/*>*/}
+                        {/*    Voranmeldung*/}
+                        {/*</Button>*/}
 
-                        {canManageAll() && (
-                            <Button
-                                color="inherit"
-                                startIcon={<GroupsIcon/>}
-                                onClick={() => navigate('/all-groups')}
-                                className="nav-button"
-                            >
-                                Alle Gruppen
-                            </Button>
-                        )}
-                        {canManageAll() && (
-                            <Button
-                                color="inherit"
-                                startIcon={<GroupsIcon/>}
-                                onClick={() => navigate('/preregisters')}
-                                className="nav-button"
-                            >
-                                Voranmeldungen
-                            </Button>
-                        )}
+                        {/*{canManageAll() && (*/}
+                        {/*    <Button*/}
+                        {/*        color="inherit"*/}
+                        {/*        startIcon={<GroupsIcon/>}*/}
+                        {/*        onClick={() => navigate('/preregisters')}*/}
+                        {/*        className="nav-button"*/}
+                        {/*    >*/}
+                        {/*        Voranmeldungen*/}
+                        {/*    </Button>*/}
+                        {/*)}*/}
 
                         {isAdmin() && (
                             <>
                                 <Button
                                     color="inherit"
                                     startIcon={<PeopleAlt/>}
-                                    onClick={() => navigate('/admin/users')}
+                                    endIcon={<ExpandMore/>}
+                                    onClick={handleAdminOpen}
                                     className="nav-button"
+                                    aria-controls={adminAnchorEl ? 'admin-menu' : undefined}
+                                    aria-haspopup="true"
+                                    aria-expanded={adminAnchorEl ? 'true' : undefined}
                                 >
-                                    Benutzer
+                                    Admin
                                 </Button>
-                                <Button
-                                    color="inherit"
-                                    startIcon={<Business/>}
-                                    onClick={() => navigate('/admin/units')}
-                                    className="nav-button"
-                                >
-                                    Einheiten
-                                </Button>
+                                <Menu id="admin-menu" anchorEl={adminAnchorEl} open={Boolean(adminAnchorEl)} onClose={handleAdminClose}>
+                                    <MenuItem onClick={() => {
+                                        navigate('/admin/all-groups');
+                                        handleAdminClose();
+                                    }}>Alle Anmeldungen</MenuItem>
+                                    <MenuItem onClick={() => {
+                                        navigate('/admin/users');
+                                        handleAdminClose();
+                                    }}>Benutzer</MenuItem>
+                                    <MenuItem onClick={() => {
+                                        navigate('/admin/units');
+                                        handleAdminClose();
+                                    }}>Einheiten</MenuItem>
+                                    <MenuItem onClick={() => {
+                                        navigate('/admin/news');
+                                        handleAdminClose();
+                                    }}>News</MenuItem>
+                                    <MenuItem onClick={() => {
+                                        navigate('/admin/settings');
+                                        handleAdminClose();
+                                    }}>Settings</MenuItem>
+                                </Menu>
                             </>
                         )}
 

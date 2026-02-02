@@ -369,17 +369,31 @@ const Dashboard = () => {
                 </Box>
 
                 <Box className="dashboard-actions" sx={{px: {xs: 2, sm: 0}, mb: 3}}>
-                    <Button
-                        variant="contained"
-                        color="primary"
-                        size={isMobile ? "medium" : "large"}
-                        fullWidth={isMobile}
-                        startIcon={<Add/>}
-                        onClick={() => navigate('/groups/create')}
-                        className="action-button"
-                    >
-                        Neue Gruppe erstellen
-                    </Button>
+                    <Box sx={{display: 'flex', gap: 2, flexDirection: {xs: 'column', sm: 'row'}, justifyContent: 'flex-end'}}>
+                        <Button
+                            variant="outlined"
+                            color="primary"
+                            size={isMobile ? "medium" : "large"}
+                            fullWidth={isMobile}
+                            startIcon={<Add/>}
+                            onClick={() => navigate('/groups/prerequest')}
+                            className="action-button"
+                        >
+                            Neue Voranmeldung
+                        </Button>
+
+                        <Button
+                            variant="contained"
+                            color="primary"
+                            size={isMobile ? "medium" : "large"}
+                            fullWidth={isMobile}
+                            startIcon={<Add/>}
+                            onClick={() => navigate('/groups/create')}
+                            className="action-button"
+                        >
+                            Neue Gruppe erstellen
+                        </Button>
+                    </Box>
                 </Box>
 
                 <Paper className="groups-paper" sx={{mx: {xs: 0, sm: 0}}}>
